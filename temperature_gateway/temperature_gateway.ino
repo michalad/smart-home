@@ -48,6 +48,8 @@ void setup() {
 
   mqttGateway = new MqttGateway(internetProps, mqttProps, ethernetClient, mqttClient, mqttItems);
   mqttClient->setCallback(callback);
+  // Home Assistant: availability_topic dla wszystkich czujnikow z tego Arduino.
+  mqttGateway->setAvailabilityTopic("/mqtt-gateway-3/availability");
   mqttGateway->setup();
 }
 
